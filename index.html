@@ -116,14 +116,14 @@
     <div class="budget-top">
       <div>
         <div class="sub" id="t-rem-lbl">Remaining This Month</div>
-        <div class="num-big" id="remVal">$407.50</div>
+        <div class="num-big" id="remVal">$500.00</div>
       </div>
       <div style="text-align:right">
         <div class="sub" id="t-spent-lbl">Spent / Budget</div>
-        <div style="font-family:'JetBrains Mono',monospace;font-weight:700" id="spentRatio">$92.50 / $500.00</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-weight:700" id="spentRatio">$0.00 / $500.00</div>
       </div>
     </div>
-    <div class="bar-bg"><div class="bar-fill" id="barFill" style="width:18.5%"></div></div>
+    <div class="bar-bg"><div class="bar-fill" id="barFill" style="width:0%"></div></div>
     <div class="row">
       <div>
         <label id="t-budget-lbl" for="budgetInput">Monthly Budget ($)</label>
@@ -131,7 +131,7 @@
       </div>
       <div>
         <label id="t-daily-lbl">Safe Daily Spend Left</label>
-        <input id="dailyLeft" type="text" readonly value="$16.30 / day">
+        <input id="dailyLeft" type="text" readonly value="" placeholder="—">
       </div>
     </div>
   </section>
@@ -209,12 +209,9 @@ const TEXT = {
   }
 };
 
-let lang = localStorage.getItem("ch_tool_lang") || "ko";
+let lang = localStorage.getItem("ch_tool_lang") || "en";
 let budget = parseFloat(localStorage.getItem("ch_tool_budget") || "500");
-let items = JSON.parse(localStorage.getItem("ch_tool_items") || "null") || [
-  { id: 1, name: "Weekly Produce & Dairy", cat: "Groceries", amt: 68.50 },
-  { id: 2, name: "Dish Soap & Sponges", cat: "Household", amt: 24.00 }
-];
+let items = JSON.parse(localStorage.getItem("ch_tool_items") || "null") || [];
 
 document.getElementById("budgetInput").value = budget;
 
@@ -251,6 +248,8 @@ function delExpense(id) {
 
 function render() {
   const t = TEXT[lang];
+  document.documentElement.lang = lang;
+  document.title = t.title + " | Check Homes";
   document.getElementById("t-title").textContent = t.title;
   document.getElementById("langBtn").textContent = t.lang;
   document.getElementById("t-rem-lbl").textContent = t.remLbl;
